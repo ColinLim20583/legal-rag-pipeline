@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: legal-rag-config
+  namespace: legal-rag
+data:
+  ENVIRONMENT: "production"
+  LLM_PROVIDER: "anthropic"
+  ANTHROPIC_MODEL: "claude-sonnet-4-6"
+  EMBEDDING_PROVIDER: "local"
+  EMBEDDING_MODEL_NAME: "BAAI/bge-base-en-v1.5"
+  RAW_DOCS_DIR: "/data/sample_docs"
+  EVAL_SET_PATH: "/data/eval/eval_questions.jsonl"
+  CHROMA_PERSIST_DIR: "/data/chroma_db"
+  AUDIT_LOG_PATH: "/data/audit_log.jsonl"
+  RETRIEVAL_TOP_K: "8"
+  RERANK_TOP_K: "4"
+  USE_RERANKER: "true"
+---
+# Template only -- DO NOT commit a real Secret manifest with actual
+# values to git, even to a private repo. Create the real secret out of
+# band, e.g.:
+#   kubectl create secret generic legal-rag-secrets \
+#     --namespace=legal-rag \
+#     --from-literal=ANTHROPIC_API_KEY=sk-ant-... \
+#     --from-literal=JWT_SECRET_KEY=$(python3 -c "import secrets; print(secrets.token_hex(32))")
+# or manage it via a secrets manager (Sealed Secrets, External Secrets
+# Operator, Vault) integrated with your cluster.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: legal-rag-secrets
+  namespace: legal-rag
+type: Opaque
+stringData:
+  ANTHROPIC_API_KEY: "REPLACE_ME"
+  JWT_SECRET_KEY: "REPLACE_ME"

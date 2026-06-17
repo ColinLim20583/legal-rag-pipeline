@@ -1,0 +1,66 @@
+:root {
+  /* --- Color tokens ---
+     Deep ink navy for authority/trust, warm paper background to echo
+     physical legal documents (not stark consumer-app white), brass/gold
+     accent for citations (exhibit-tab metaphor), reserved amber-red ONLY
+     for low-confidence guardrail warnings -- never decorative. */
+  --color-ink: #1b2a4a;
+  --color-ink-light: #2d4270;
+  --color-paper: #faf9f6;
+  --color-paper-raised: #ffffff;
+  --color-paper-line: #e3ddd0;
+  --color-charcoal: #2a2a2a;
+  --color-charcoal-soft: #5a5a52;
+  --color-brass: #9c7a3c;
+  --color-brass-light: #f1e6cc;
+  --color-warn: #b8472a;
+  --color-warn-bg: #fbeae5;
+  --color-ok: #3f6b4f;
+
+  /* --- Type tokens --- */
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-body: "Inter", -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-charcoal);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-ink-light);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

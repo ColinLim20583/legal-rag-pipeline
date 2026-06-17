@@ -1,0 +1,34 @@
+{
+  "acme_beacon_nda.txt": {
+    "document_id": "doc_001",
+    "title": "Mutual NDA - Acme Manufacturing & Beacon Logistics",
+    "document_type": "contract",
+    "matter_id": "matter_001",
+    "client_name": "Acme Manufacturing Pte Ltd",
+    "confidentiality": "confidential"
+  },
+  "acme_beacon_msa.txt": {
+    "document_id": "doc_002",
+    "title": "Master Services Agreement - Acme Manufacturing & Beacon Logistics",
+    "document_type": "contract",
+    "matter_id": "matter_001",
+    "client_name": "Acme Manufacturing Pte Ltd",
+    "confidentiality": "confidential"
+  },
+  "tan_v_crestview_memo.txt": {
+    "document_id": "doc_003",
+    "title": "Preliminary Liability Assessment - Tan v. Crestview Holdings",
+    "document_type": "memo",
+    "matter_id": "matter_002",
+    "client_name": "Wei Tan",
+    "confidentiality": "privileged"
+  },
+  "hartwell_lease.txt": {
+    "document_id": "doc_004",
+    "title": "Commercial Lease - Hartwell Consulting, 88 Robinson Road",
+    "document_type": "contract",
+    "matter_id": "matter_003",
+    "client_name": "Hartwell Consulting Pte Ltd",
+    "confidentiality": "internal"
+  }
+}

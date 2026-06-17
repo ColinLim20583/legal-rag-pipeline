@@ -1,0 +1,33 @@
+# Secrets -- never commit real environment files
+.env
+.env.local
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Generated data (vector DB, audit logs) -- sample docs and the eval
+# set ARE committed since they're the demo dataset; the chroma DB and
+# audit log are runtime artifacts that shouldn't be.
+data/chroma_db/
+data/audit_log.jsonl
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+*.swp

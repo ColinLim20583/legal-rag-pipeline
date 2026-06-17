@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: legal-rag-backend
+  namespace: legal-rag
+  labels:
+    app: legal-rag-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: legal-rag-backend
+  template:
+    metadata:
+      labels:
+        app: legal-rag-backend
+    spec:
+      containers:
+        - name: backend
+          # Replace with your built/pushed image, e.g.
+          # ghcr.io/<your-username>/legal-rag-backend:latest
+          image: legal-rag-backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: legal-rag-config
+            - secretRef:
+                name: legal-rag-secrets
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              cpu: "2"
+              memory: "4Gi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 20
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: legal-rag-data-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: legal-rag-backend
+  namespace: legal-rag
+spec:
+  selector:
+    app: legal-rag-backend
+  ports:
+    - port: 8000
+      targetPort: 8000
+  type: ClusterIP

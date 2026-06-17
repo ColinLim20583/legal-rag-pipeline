@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: legal-rag-frontend
+  namespace: legal-rag
+  labels:
+    app: legal-rag-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: legal-rag-frontend
+  template:
+    metadata:
+      labels:
+        app: legal-rag-frontend
+    spec:
+      containers:
+        - name: frontend
+          # Replace with your built/pushed image, e.g.
+          # ghcr.io/<your-username>/legal-rag-frontend:latest
+          image: legal-rag-frontend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: legal-rag-frontend
+  namespace: legal-rag
+spec:
+  selector:
+    app: legal-rag-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+  type: ClusterIP
+---
+# Requires an ingress controller (e.g. ingress-nginx) installed in the
+# cluster. Update `host` to your actual domain before applying -- this
+# is a template, not a ready-to-use value.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: legal-rag-ingress
+  namespace: legal-rag
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "20m"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: legal-rag.example.com
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: legal-rag-backend
+                port:
+                  number: 8000
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: legal-rag-frontend
+                port:
+                  number: 80

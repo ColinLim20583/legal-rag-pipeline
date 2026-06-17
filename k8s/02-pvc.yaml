@@ -1,0 +1,17 @@
+# Persists the Chroma vector store and audit log across pod restarts.
+# ReadWriteOnce is sufficient for Phase 1 (single backend replica);
+# scaling the backend to multiple replicas would need either a
+# ReadWriteMany-capable storage class or migrating to a networked
+# vector store (Qdrant) instead of an embedded ChromaDB instance --
+# see README "Scaling beyond Phase 1".
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: legal-rag-data-pvc
+  namespace: legal-rag
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
